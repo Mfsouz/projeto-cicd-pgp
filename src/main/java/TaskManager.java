@@ -5,6 +5,8 @@ import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.util.stream.Collectors.toList;
+
 public class TaskManager {
 
     private List<Task> arrayTask = new ArrayList<>();
@@ -67,11 +69,9 @@ public class TaskManager {
 
     //Vai buscar e listar todas as tarefas sem filtros
     public List<String> getAllTitleTasks() {
-        List<String> titles = arrayTask.stream()
-                .map(task -> task.getTitle())
+        return arrayTask.stream()
+                .map(Task::getTitle)
                 .toList();
-
-       return titles;
     }
 
     public List<Task> getTasksWithSomeState(Task.State state) {
@@ -131,11 +131,12 @@ public class TaskManager {
         Task task3 = new Task(3, "Ler livro", "Ler 30 páginas do livro");
         Task task4 = new Task(4, "Fazer exercício", "Treino de peito e costas");
         Task task5 = new Task(5, "Trabalho JavaFX", "Continuar APP");
-        arrayTask.add(task1);
-        arrayTask.add(task2);
-        arrayTask.add(task3);
-        arrayTask.add(task4);
-        arrayTask.add(task5);
+
+        addTask(task1);
+        addTask(task2);
+        addTask(task3);
+        addTask(task4);
+        addTask(task5);
 
         updatePriority(1, Task.Priority.MEDIUM);
         updatePriority(3, Task.Priority.MEDIUM);
@@ -162,12 +163,9 @@ public class TaskManager {
 
     //Vai procurar uma tarefa por titulo, se encontrar da return da mesma, se nao da return de "nada"
     private Task searchTask(String title) {
-        for (Task task : arrayTask) {
-            if (compareStrings(task.getTitle(), title)) {
-                return task;
-            }
-        }
-        return null;
+        return arrayTask.stream().
+                filter(task -> compareStrings(task.getTitle(), title)).
+                findFirst().orElse(null);
     }
 
     private Task searchTask(int ID){
