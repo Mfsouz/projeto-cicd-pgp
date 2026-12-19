@@ -39,6 +39,7 @@ public class Main extends Application {
                     4 - Listar Tarefa
                     5 - Adicionar Dados de Teste
                     0 - Sair
+                    6 - Tetste
                     """);
 
             System.out.println("Escolha uma das opções:");
